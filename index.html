@@ -1,37 +1,47 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zedlesthenics · Calisthenics untuk Pemula</title>
+<title>Zedlesthenics · Beginner Calisthenics</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 <style>
-:root{--bg:#EEF1F7;--card:#fff;--ink:#0E1A3A;--muted:#55638A;--accent:#E8530F;--on-accent:#fff;--line:#D3D9E8;--chip:#E1E6F3;color-scheme:light;
+:root{--bg:#EEF1F7;--card:#fff;--ink:#0E1A3A;--muted:#55638A;--accent:#E8530F;--on-accent:#fff;--line:#D3D9E8;--chip:#E1E6F3;--grid:rgba(14,26,58,.05);color-scheme:light;
 --hd:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent;
+background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 44px),var(--bg)}
 h1,h2,.big{font-family:var(--hd);font-weight:800;margin:0}
-p{margin:0}.muted{color:var(--muted)}
-main{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 130px}
+p{margin:0}
+main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 130px}
+body.intro main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .prog{display:flex;gap:5px;margin-bottom:26px}
-.prog i{flex:1;height:5px;border-radius:3px;background:var(--chip)}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--chip)}
 .prog i.d{background:var(--accent)}
-body.intro .prog{display:none}
+body.intro .prog,body.intro footer{display:none}
 .page{display:none}
-.page.on{display:block;animation:in .4s ease both}
+.page.on{display:block;animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.page.on{animation:none}}
-h2{font-size:44px;line-height:.95;margin-bottom:10px}
-.lead{font-size:17px;color:var(--muted);margin-bottom:22px}
+.eyebrow{font:700 12px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h2{font-size:48px;line-height:.95;margin-bottom:10px}
+.lead{font-size:17px;color:var(--muted);margin-bottom:20px}
 /* intro */
-.hero{min-height:calc(100vh - 170px);display:flex;flex-direction:column;justify-content:center;text-align:center}
-.hero svg{width:58%;max-width:210px;display:block;margin:0 auto 4px}
-.hero h1{font-size:clamp(44px,14vw,76px);line-height:.95}
+.hero.on{min-height:calc(100vh - 42px);min-height:calc(100svh - 42px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero svg{width:50%;max-width:190px;margin:10px 0 0}
+.hero h1{font-size:clamp(46px,14vw,88px);line-height:.95;margin-top:4px}
 .hero h1 span{color:var(--accent)}
-.hero p{margin:12px auto 0;max-width:30ch;font-size:17px;color:var(--muted)}
+.hero .tag{margin:12px auto 0;max-width:34ch;font-size:18px;color:var(--muted)}
+.strip{display:flex;width:100%;max-width:400px;margin:26px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{flex:1;padding:12px 4px}.strip div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font:800 30px/1 var(--hd);color:var(--ink)}
+.strip span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cta{width:100%;max-width:400px;min-height:60px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 24px var(--hd);letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+.cta:active{transform:scale(.98)}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}
 .card b{display:block;font-size:18px;margin-bottom:2px}
@@ -50,7 +60,7 @@ details p{padding:0 16px 16px;font-size:15px;color:var(--muted)}
 /* tools */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;text-align:center}
 .count{font:800 96px/1 var(--hd)}
-.tap{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 22px var(--hd);letter-spacing:.02em;cursor:pointer}
+.tap{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 22px var(--hd);letter-spacing:.04em;cursor:pointer}
 .tap:active{transform:scale(.97)}
 .ghost{min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);font:600 14px system-ui,sans-serif;padding:0 16px;cursor:pointer}
 .ring{position:relative;width:150px;height:150px;margin:4px auto 12px}
@@ -66,14 +76,12 @@ details p{padding:0 16px 16px;font-size:15px;color:var(--muted)}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
 .day{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:800 22px var(--hd);cursor:pointer}
 .day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-#msg{margin-top:12px;font-weight:600;min-height:24px}
-/* footer nav */
-footer{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
-footer div{max-width:480px;margin:0 auto;display:flex;gap:10px}
-#back,#next{min-height:56px;border-radius:14px;border:0;font:800 22px var(--hd);letter-spacing:.03em;cursor:pointer}
+#msg{margin-top:12px;font-weight:600;min-height:24px;color:var(--muted)}
+footer{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+footer div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+#back,#next{min-height:56px;border-radius:14px;border:0;font:800 22px var(--hd);letter-spacing:.06em;cursor:pointer}
 #back{flex:0 0 32%;background:var(--chip);color:var(--ink)}
 #next{flex:1;background:var(--accent);color:var(--on-accent)}
-body.intro #back{display:none}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -82,7 +90,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 <div class="prog" id="prog"></div>
 
 <section class="page hero" id="intro">
-  <svg id="fig" viewBox="0 0 200 250" role="img" aria-label="Animasi lelaki buat pull-up">
+  <div class="eyebrow">Beginner program</div>
+  <svg id="fig" viewBox="0 0 200 250" role="img" aria-label="Animation of a man doing a pull-up">
     <rect x="30" y="34" width="140" height="8" rx="4" fill="var(--ink)"/>
     <rect x="40" y="42" width="5" height="200" fill="var(--line)"/><rect x="155" y="42" width="5" height="200" fill="var(--line)"/>
     <g stroke="var(--accent)" stroke-width="9" stroke-linecap="round" fill="none">
@@ -94,75 +103,81 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
     </g>
   </svg>
   <h1>ZED<span>LES</span>THENICS</h1>
-  <p>Badan sendiri jadi gym kau. Mula dari asas, langkah demi langkah.</p>
+  <p class="tag">Your body is the gym. Start from the basics, one step at a time.</p>
+  <div class="strip"><div><b>0</b><span>Equipment</span></div><div><b>3</b><span>Levels</span></div><div><b>7</b><span>Day challenge</span></div></div>
+  <button class="cta" id="start" type="button">NEXT</button>
 </section>
 
-<section class="page" id="kenal">
-  <h2>Apa itu calisthenics?</h2>
-  <p class="lead">Senaman guna berat badan sendiri: tekan tubi, tarik bar, skuat, dan banyak lagi.</p>
-  <div class="card"><span class="ic">1</span><b>Tak perlu alatan mahal</b><span>Lantai dan sedikit ruang sudah cukup untuk mula.</span></div>
-  <div class="card"><span class="ic">2</span><b>Bina kekuatan sebenar</b><span>Badan belajar kawal beratnya sendiri.</span></div>
-  <div class="card"><span class="ic">3</span><b>Buat di mana-mana</b><span>Rumah, taman, atau bilik hotel.</span></div>
+<section class="page" id="basics">
+  <div class="eyebrow">01 · The basics</div>
+  <h2>What is calisthenics?</h2>
+  <p class="lead">Training with your own body weight: push-ups, pull-ups, squats and more.</p>
+  <div class="card"><span class="ic">1</span><b>No expensive equipment</b><span>A floor and a little space is enough to start.</span></div>
+  <div class="card"><span class="ic">2</span><b>Build real strength</b><span>Your body learns to control its own weight.</span></div>
+  <div class="card"><span class="ic">3</span><b>Train anywhere</b><span>Home, the park, or a hotel room.</span></div>
 </section>
 
-<section class="page" id="tahap">
-  <h2>Pilih tahap kau</h2>
-  <p class="lead">Tak pasti? Mula di Pemula. Boleh tukar bila-bila masa.</p>
-  <button class="card lv" data-l="0"><b>Pemula</b><span>Belum pernah bersenam, atau baru mula semula.</span></button>
-  <button class="card lv" data-l="1"><b>Asas</b><span>Boleh buat beberapa tekan tubi biasa.</span></button>
-  <button class="card lv" data-l="2"><b>Sederhana</b><span>Sedia belajar tarik bar dan dips.</span></button>
+<section class="page" id="level">
+  <div class="eyebrow">02 · Your level</div>
+  <h2>Choose your level</h2>
+  <p class="lead">Not sure? Start with Beginner. You can switch anytime.</p>
+  <button class="card lv" data-l="0"><b>Beginner</b><span>New to exercise, or restarting after a break.</span></button>
+  <button class="card lv" data-l="1"><b>Foundation</b><span>You can do a few standard push-ups.</span></button>
+  <button class="card lv" data-l="2"><b>Intermediate</b><span>Ready to learn pull-ups and dips.</span></button>
 </section>
 
-<section class="page" id="gerakan">
-  <h2 id="gtitle">Gerakan</h2>
-  <p class="lead">Tekan gerakan untuk lihat cara buat.</p>
-  <div id="moves"></div>
-  <p class="note">Panaskan badan 3 minit dulu. Berhenti kalau rasa sakit, bukan sekadar penat.</p>
+<section class="page" id="moves">
+  <div class="eyebrow">03 · Movements</div>
+  <h2 id="gtitle">Movements</h2>
+  <p class="lead">Tap a movement to see how it's done.</p>
+  <div id="list"></div>
+  <p class="note">Warm up for 3 minutes first. Stop if you feel pain, not just effort.</p>
 </section>
 
-<section class="page" id="latih">
-  <h2>Mula latihan</h2>
-  <p class="lead">Kira ulangan, kemudian rehat antara set.</p>
+<section class="page" id="train">
+  <div class="eyebrow">04 · Training</div>
+  <h2>Start training</h2>
+  <p class="lead">Count your reps, then rest between sets.</p>
   <div class="panel">
     <div class="count" id="count" aria-live="polite">0</div>
-    <button class="tap" id="tap" type="button">+1 ULANGAN</button>
-    <button class="ghost" id="reset" type="button">Set semula set ini</button>
+    <button class="tap" id="tap" type="button">+1 REP</button>
+    <button class="ghost" id="reset" type="button">Reset this set</button>
   </div>
   <div class="panel">
     <div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="72"/><circle class="fg" id="fg" cx="80" cy="80" r="72"/></svg><div class="t" id="tm">60</div></div>
     <div class="row" id="rest">
-      <button class="chip" data-s="30">30 saat</button><button class="chip" data-s="60">60 saat</button><button class="chip" data-s="90">90 saat</button>
+      <button class="chip" data-s="30">30 sec</button><button class="chip" data-s="60">60 sec</button><button class="chip" data-s="90">90 sec</button>
     </div>
   </div>
 </section>
 
-<section class="page" id="cabaran">
-  <h2>Cabaran 7 hari</h2>
-  <p class="lead">Tekan nombor hari bila kau siap latihan.</p>
+<section class="page" id="challenge">
+  <div class="eyebrow">05 · Challenge</div>
+  <h2>7-Day Challenge</h2>
+  <p class="lead">Tap a day number when you finish that day's workout.</p>
   <div class="stats">
-    <div class="stat"><b id="sTotal">0</b><span>Jumlah ulangan</span></div>
-    <div class="stat"><b id="sDays">0/7</b><span>Hari siap</span></div>
+    <div class="stat"><b id="sTotal">0</b><span>Total reps</span></div>
+    <div class="stat"><b id="sDays">0/7</b><span>Days done</span></div>
   </div>
   <div class="days" id="days"></div>
-  <p id="msg" class="muted" role="status"></p>
+  <p id="msg" role="status"></p>
 </section>
 </main>
 
-<footer><div><button id="back" type="button">Back</button><button id="next" type="button">Next</button></div></footer>
+<footer><div><button id="back" type="button">BACK</button><button id="next" type="button">NEXT</button></div></footer>
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var P=['intro','kenal','tahap','gerakan','latih','cabaran'];
+var P=['intro','basics','level','moves','train','challenge'];
 var LV=[
- ['Pemula',[["Push-up lutut","Dada dan tricep","3 × 8","Letak lutut di lantai, badan lurus dari lutut ke kepala. Turun sampai dada hampir cecah lantai, kemudian tolak naik."],["Squat","Kaki dan punggung","3 × 12","Kaki selebar bahu. Duduk ke belakang seperti nak duduk kerusi, tumit kekal di lantai, kemudian berdiri."],["Plank","Perut dan teras","3 × 20s","Bertumpu pada siku dan jari kaki. Badan lurus, jangan lenturkan pinggang, dan teruskan bernafas."]]],
- ['Asas',[["Push-up","Dada dan tricep","3 × 10","Tangan sedikit lebih lebar dari bahu, badan lurus. Turun perlahan dan tolak naik."],["Inverted row","Belakang dan bisep","3 × 8","Baring di bawah bar rendah atau meja yang betul-betul kukuh. Pegang tepi dan tarik dada ke arah bar dengan badan lurus."],["Lunge","Kaki","3 × 10","Langkah ke depan, turunkan lutut belakang hampir cecah lantai, tolak naik dan tukar kaki."]]],
- ['Sederhana',[["Pull-up","Belakang dan bisep","3 × 5","Pegang bar, tarik sampai dagu melepasi bar, turun perlahan sampai lengan lurus."],["Dips","Dada dan tricep","3 × 8","Guna bar selari atau dua kerusi yang kukuh. Turunkan badan sampai siku kira-kira 90 darjah, kemudian tolak naik."],["Pike push-up","Bahu","3 × 8","Naikkan pinggul bentuk V terbalik. Turunkan kepala ke arah lantai, kemudian tolak naik."]]]
+ ['Beginner',[["Knee push-up","Chest & triceps","3 × 8","Rest your knees on the floor with a straight line from knees to head. Lower until your chest nearly touches the floor, then push back up."],["Squat","Legs & glutes","3 × 12","Feet shoulder-width apart. Sit back as if lowering into a chair, keep your heels down, then stand up."],["Plank","Core","3 × 20s","Rest on your forearms and toes. Keep your body straight, don't let your hips sag, and keep breathing."]]],
+ ['Foundation',[["Push-up","Chest & triceps","3 × 10","Hands slightly wider than your shoulders, body straight. Lower slowly, then push up."],["Inverted row","Back & biceps","3 × 8","Lie under a low bar or a very sturdy table. Grip the edge and pull your chest toward it, keeping your body straight."],["Lunge","Legs","3 × 10","Step forward, lower your back knee close to the floor, push back up and switch legs."]]],
+ ['Intermediate',[["Pull-up","Back & biceps","3 × 5","Grip the bar, pull until your chin clears it, then lower slowly until your arms are straight."],["Dips","Chest & triceps","3 × 8","Use parallel bars or two sturdy chairs. Lower until your elbows reach about 90 degrees, then press up."],["Pike push-up","Shoulders","3 × 8","Lift your hips into an upside-down V. Lower your head toward the floor, then press up."]]]
 ];
 var S={total:0,days:[0,0,0,0,0,0,0],level:0};
-try{var v=JSON.parse(localStorage.getItem('zed-state'));if(v&&v.days&&v.days.length===7){S=v;if(typeof S.level!=='number')S.level=0}}catch(e){}
+try{var v=JSON.parse(localStorage.getItem('zed-state'));if(v&&v.days&&v.days.length===7){S=v;if(typeof S.level!=='number'||!LV[S.level])S.level=0}}catch(e){}
 function save(){try{localStorage.setItem('zed-state',JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
 var cur=0;
 function show(n){
   cur=Math.max(0,Math.min(P.length-1,n));
@@ -170,19 +185,19 @@ function show(n){
   document.body.classList.toggle('intro',cur===0);
   var pr=$('prog');pr.innerHTML='';
   for(var i=1;i<P.length;i++){var d=document.createElement('i');if(i<=cur)d.className='d';pr.appendChild(d)}
-  $('next').textContent=cur===P.length-1?'Balik ke mula':'Next';
+  $('next').textContent=cur===P.length-1?'BACK TO START':'NEXT';
   window.scrollTo(0,0);
 }
 function go(n){location.hash=P[Math.max(0,Math.min(P.length-1,n))]}
 window.addEventListener('hashchange',function(){var i=P.indexOf(location.hash.slice(1));show(i<0?0:i)});
+$('start').onclick=function(){go(1)};
 $('next').onclick=function(){go(cur===P.length-1?0:cur+1)};
 $('back').onclick=function(){go(cur-1)};
-
 function levels(){document.querySelectorAll('.lv').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===S.level)})}
 document.querySelectorAll('.lv').forEach(function(b){b.onclick=function(){S.level=+b.dataset.l;save();levels();moves()}});
 function moves(){
-  var L=LV[S.level];$('gtitle').textContent='Gerakan '+L[0];
-  $('moves').innerHTML=L[1].map(function(m){return '<details class="card"><summary><div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div><div class="sets">'+esc(m[2])+'</div></summary><p>'+esc(m[3])+'</p></details>'}).join('');
+  var L=LV[S.level];$('gtitle').textContent=L[0]+' movements';
+  $('list').innerHTML=L[1].map(function(m){return '<details class="card"><summary><div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div><div class="sets">'+esc(m[2])+'</div></summary><p>'+esc(m[3])+'</p></details>'}).join('');
 }
 var c=0;
 $('tap').onclick=function(){c++;S.total++;$('count').textContent=c;stats();save();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
@@ -192,11 +207,11 @@ document.querySelectorAll('#rest .chip').forEach(function(b){b.onclick=function(
   clearInterval(iv);var tot=+b.dataset.s,left=tot;$('tm').textContent=left;
   fg.style.transition='none';fg.style.strokeDashoffset=0;void fg.getBoundingClientRect();fg.style.transition='';
   iv=setInterval(function(){left--;$('tm').textContent=left;fg.style.strokeDashoffset=452*(1-left/tot);
-    if(left<=0){clearInterval(iv);$('tm').textContent='Siap!';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000)}});
+    if(left<=0){clearInterval(iv);$('tm').textContent='Done!';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000)}});
 function stats(){var n=S.days.reduce(function(a,b){return a+b},0);$('sTotal').textContent=S.total;$('sDays').textContent=n+'/7';
-  $('msg').textContent=n===7?'Cabaran siap. Tahniah, satu minggu penuh!':n>0?'Teruskan, tinggal '+(7-n)+' hari lagi.':''}
+  $('msg').textContent=n===7?'Challenge complete. A full week, well done!':n>0?'Keep going, '+(7-n)+' days to go.':''}
 function days(){$('days').innerHTML='';S.days.forEach(function(d,i){var b=document.createElement('button');b.className='day';b.textContent=i+1;
-  b.setAttribute('aria-label','Hari '+(i+1));b.setAttribute('aria-pressed',!!d);
+  b.setAttribute('aria-label','Day '+(i+1));b.setAttribute('aria-pressed',!!d);
   b.onclick=function(){S.days[i]=S.days[i]?0:1;b.setAttribute('aria-pressed',!!S.days[i]);stats();save()};$('days').appendChild(b)})}
 levels();moves();days();stats();
 var h=P.indexOf(location.hash.slice(1));show(h<0?0:h);

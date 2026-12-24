@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 <style>
-:root{--bg:#EEF1F7;--card:#fff;--ink:#0E1A3A;--muted:#55638A;--accent:#E8530F;--on-accent:#fff;--line:#D3D9E8;--chip:#E1E6F3;--grid:rgba(14,26,58,.05);color-scheme:light;
---hd:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);color-scheme:dark}
+:root{--bg:#EEF1F7;--card:#fff;--ink:#0E1A3A;--muted:#55638A;--accent:#E8530F;--on-accent:#fff;--line:#D3D9E8;--chip:#E1E6F3;--grid:rgba(14,26,58,.05);
+--ok:#1F9D63;--warn:#D99A00;--bad:#DC3F46;--none:#C3CCDF;color-scheme:light;--hd:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);--ok:#34C98A;--warn:#F2B72E;--bad:#FF6B72;--none:#2B3C75;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1430;--card:#142046;--ink:#F2F4FA;--muted:#9CA9D0;--accent:#FF6B2C;--on-accent:#190A02;--line:#25346A;--chip:#1B2A5C;--grid:rgba(255,255,255,.04);--ok:#34C98A;--warn:#F2B72E;--bad:#FF6B72;--none:#2B3C75;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%}
 body{margin:0;min-height:100%;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent;
@@ -17,36 +17,63 @@ background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var(--accent) 16%
 repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 44px),var(--bg)}
 h1,h2,.big{font-family:var(--hd);font-weight:800;margin:0}
 p{margin:0}
+[hidden]{display:none!important}
 main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 130px}
-body.intro main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.intro main,body.solo main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .prog{display:flex;gap:5px;margin-bottom:26px}
 .prog i{flex:1;height:4px;border-radius:2px;background:var(--chip)}
 .prog i.d{background:var(--accent)}
-body.intro .prog,body.intro footer{display:none}
+body.intro .prog,body.intro footer,body.solo .prog,body.solo footer{display:none}
 .page{display:none}
 .page.on{display:block;animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.page.on{animation:none}}
 .eyebrow{font:700 12px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 h2{font-size:48px;line-height:.95;margin-bottom:10px}
 .lead{font-size:17px;color:var(--muted);margin-bottom:20px}
+.muted{color:var(--muted)}
 /* intro */
 .hero.on{min-height:calc(100vh - 42px);min-height:calc(100svh - 42px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .hero svg{width:50%;max-width:190px;margin:10px 0 0}
 .hero h1{font-size:clamp(46px,14vw,88px);line-height:.95;margin-top:4px}
-.hero h1 span{color:var(--accent)}
-.hero .tag{margin:12px auto 0;max-width:34ch;font-size:18px;color:var(--muted)}
-.strip{display:flex;width:100%;max-width:400px;margin:26px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip div{flex:1;padding:12px 4px}.strip div+div{border-left:1px solid var(--line)}
-.strip b{display:block;font:800 30px/1 var(--hd);color:var(--ink)}
-.strip span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1 .ac{color:var(--accent)}
+.hero .kick{margin-top:16px;font:700 12px system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.hero .tag{margin:10px auto 0;font:800 clamp(30px,8vw,42px)/1 var(--hd)}
+.hero .tag2{margin:10px auto 28px;max-width:32ch;font-size:17px;color:var(--muted)}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.ltr{display:inline-block;animation:drop .6s cubic-bezier(.2,.8,.2,1) var(--d) backwards}
+.bar{transform-box:fill-box;transform-origin:50% 50%;animation:growx .7s .2s cubic-bezier(.2,.7,.2,1) backwards}
+.post{transform-box:fill-box;transform-origin:50% 0;animation:growy .6s .6s ease-out backwards}
+.fig{animation:fade .6s .8s backwards}
+.cta.glow{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d) backwards,glow 2.4s ease-in-out calc(var(--d) + 1s) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-36px) scale(1.25)}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 30%,transparent)}50%{box-shadow:0 10px 46px color-mix(in srgb,var(--accent) 60%,transparent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .cta{width:100%;max-width:400px;min-height:60px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 24px var(--hd);letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
 .cta:active{transform:scale(.98)}
-/* cards */
+/* forms and shared */
+label{display:block;text-align:left;font:600 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+label input,label select{display:block;width:100%;min-height:50px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 17px system-ui,sans-serif;padding:0 14px}
+.step{display:flex;gap:8px;margin-top:6px}.step input{margin-top:0;text-align:center}
+.step button{flex:0 0 52px;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font:800 26px var(--hd);cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}
 .card b{display:block;font-size:18px;margin-bottom:2px}
 .card span{font-size:15px;color:var(--muted)}
 .ic{font:800 34px/1 var(--hd);color:var(--accent);float:left;margin-right:14px;min-width:30px}
+.row{display:flex;gap:8px}
+.row+.row,.tap+.row,.row+.ghost{margin-top:10px}
+.chip{flex:1;min-height:48px;border:0;border-radius:999px;background:var(--chip);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.chip.hot,.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.chip:disabled{opacity:.45;cursor:default}
+.tap{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 22px var(--hd);letter-spacing:.04em;cursor:pointer}
+.tap:active{transform:scale(.97)}
+.ghost{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);font:600 14px system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+.hint{margin-top:10px;font-size:14px;color:var(--muted);min-height:21px}
 .lv{display:block;width:100%;text-align:left;color:var(--ink);cursor:pointer;font:inherit;min-height:76px}
 .lv[aria-pressed="true"]{border:2px solid var(--accent);padding:15px}
 .lv[aria-pressed="true"] b::after{content:" ✓";color:var(--accent)}
@@ -55,34 +82,61 @@ summary{display:flex;justify-content:space-between;align-items:center;gap:10px;p
 summary::-webkit-details-marker{display:none}
 summary b{margin:0}
 .sets{font:800 26px/1 var(--hd);white-space:nowrap}
-details p{padding:0 16px 16px;font-size:15px;color:var(--muted)}
-.note{margin-top:16px;font-size:14px;color:var(--muted)}
-/* tools */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;text-align:center}
+details p{padding:0 16px 12px;font-size:15px;color:var(--muted)}
+details .chip{margin:0 16px 16px;width:calc(100% - 32px);flex:none}
+.stats{display:flex;gap:8px;margin:14px 0 4px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font:800 30px/1 var(--hd);color:var(--accent)}.stat span{font-size:12px;color:var(--muted)}
+/* train */
+.steps{display:flex;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.steps li{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13px;color:var(--muted);text-align:center}
+.steps b{display:block;font:800 24px/1 var(--hd);color:var(--accent)}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--chip)}
+.dots i.d{background:var(--accent)}
+.dots i.c{background:var(--card);border:2px solid var(--accent)}
 .count{font:800 96px/1 var(--hd)}
-.tap{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font:800 22px var(--hd);letter-spacing:.04em;cursor:pointer}
-.tap:active{transform:scale(.97)}
-.ghost{min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--muted);font:600 14px system-ui,sans-serif;padding:0 16px;cursor:pointer}
-.ring{position:relative;width:150px;height:150px;margin:4px auto 12px}
+.of{color:var(--muted);font-size:15px;margin-bottom:14px}
+.ring{position:relative;width:150px;height:150px;margin:4px auto 10px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}.ring .bg{stroke:var(--chip)}
 .ring .fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:452;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font:800 48px var(--hd)}
-.row{display:flex;gap:8px}
-.chip{flex:1;min-height:48px;border:0;border-radius:999px;background:var(--chip);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
-.stats{display:flex;gap:10px;margin:6px 0 4px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
-.stat b{display:block;font:800 32px/1 var(--hd);color:var(--accent)}.stat span{font-size:13px;color:var(--muted)}
+/* challenge */
+.meter{height:10px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
-.day{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:800 22px var(--hd);cursor:pointer}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font:800 22px var(--hd);cursor:pointer}
+.day.next{border:2px solid var(--accent);color:var(--accent)}
 .day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-#msg{margin-top:12px;font-weight:600;min-height:24px;color:var(--muted)}
+/* body map */
+.bm{display:block;width:100%;max-width:250px;margin:14px auto 0}
+.nb{fill:var(--line)}
+.reg{cursor:pointer;outline:none}
+.reg *{fill:var(--c);stroke:var(--bg);stroke-width:2;transition:fill .3s}
+.reg:focus-visible *{stroke:var(--accent);stroke-width:3}
+.reg.sel *{stroke:var(--ink);stroke-width:3}
+.s-n{--c:var(--none)}.s-r{--c:var(--ok)}.s-m{--c:var(--warn)}.s-o{--c:var(--bad)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px system-ui,sans-serif;cursor:pointer}
+.gchip[aria-pressed="true"]{border:2px solid var(--accent)}
+.info{text-align:left}
+.info .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.info .mrow .chip{flex:0 0 auto;padding:0 18px;min-height:40px}
+.info .mrow span{font-size:13px;color:var(--muted);display:block}
+#dLink{width:100%;min-height:46px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted);padding:0 12px;font-size:14px}
+#dText{display:block;font-size:32px;line-height:1.05}
+.tgt{font-size:110px;line-height:1;color:var(--accent)}
+#aRes,#dMsg{margin-top:12px;font-weight:600;min-height:24px;color:var(--muted)}
 footer{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
 footer div{max-width:560px;margin:0 auto;display:flex;gap:10px}
 #back,#next{min-height:56px;border-radius:14px;border:0;font:800 22px var(--hd);letter-spacing:.06em;cursor:pointer}
 #back{flex:0 0 32%;background:var(--chip);color:var(--ink)}
 #next{flex:1;background:var(--accent);color:var(--on-accent)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body class="intro">
@@ -90,11 +144,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 <div class="prog" id="prog"></div>
 
 <section class="page hero" id="intro">
-  <div class="eyebrow">Beginner program</div>
+  <div class="eyebrow rise" style="--d:.1s">Beginner program</div>
   <svg id="fig" viewBox="0 0 200 250" role="img" aria-label="Animation of a man doing a pull-up">
-    <rect x="30" y="34" width="140" height="8" rx="4" fill="var(--ink)"/>
-    <rect x="40" y="42" width="5" height="200" fill="var(--line)"/><rect x="155" y="42" width="5" height="200" fill="var(--line)"/>
-    <g stroke="var(--accent)" stroke-width="9" stroke-linecap="round" fill="none">
+    <rect class="bar" x="30" y="34" width="140" height="8" rx="4" fill="var(--ink)"/>
+    <rect class="post" x="40" y="42" width="5" height="200" fill="var(--line)"/><rect class="post" x="155" y="42" width="5" height="200" fill="var(--line)"/>
+    <g class="fig" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" fill="none">
       <path d="M72 42 Q54 76 82 110"><animate attributeName="d" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="M72 42 Q54 76 82 110;M72 42 Q56 56 82 72;M72 42 Q54 76 82 110"/></path>
       <path d="M128 42 Q146 76 118 110"><animate attributeName="d" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="M128 42 Q146 76 118 110;M128 42 Q144 56 118 72;M128 42 Q146 76 118 110"/></path>
       <g><animateTransform attributeName="transform" type="translate" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="0 0;0 -38;0 0"/>
@@ -102,10 +156,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
         <path d="M100 110 L100 168 M100 168 L88 214 M100 168 L112 214 M82 110 L118 110" stroke="var(--ink)"/></g>
     </g>
   </svg>
-  <h1>ZED<span>LES</span>THENICS</h1>
-  <p class="tag">Your body is the gym. Start from the basics, one step at a time.</p>
-  <div class="strip"><div><b>0</b><span>Equipment</span></div><div><b>3</b><span>Levels</span></div><div><b>7</b><span>Day challenge</span></div></div>
-  <button class="cta" id="start" type="button">NEXT</button>
+  <h1 id="title" aria-label="Zedlesthenics">ZEDLESTHENICS</h1>
+  <p class="kick rise" style="--d:1.7s">No gym. No equipment. No excuses.</p>
+  <p class="tag rise" style="--d:2.1s">Your body is the gym.</p>
+  <p class="tag2 rise" style="--d:2.5s">Start from the basics and build real strength, one step at a time.</p>
+  <button class="cta glow" id="start" type="button" style="--d:2.9s">NEXT</button>
 </section>
 
 <section class="page" id="basics">
@@ -129,7 +184,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 <section class="page" id="moves">
   <div class="eyebrow">03 · Movements</div>
   <h2 id="gtitle">Movements</h2>
-  <p class="lead">Tap a movement to see how it's done.</p>
+  <p class="lead">Tap a movement to see how it's done. "3 × 8" means 3 sets of 8 reps.</p>
   <div id="list"></div>
   <p class="note">Warm up for 3 minutes first. Stop if you feel pain, not just effort.</p>
 </section>
@@ -137,30 +192,116 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 <section class="page" id="train">
   <div class="eyebrow">04 · Training</div>
   <h2>Start training</h2>
-  <p class="lead">Count your reps, then rest between sets.</p>
+  <p class="lead">Do a set, tap to count your reps, then rest. Repeat until every set is done.</p>
+  <ol class="steps"><li><b>1</b>Pick a movement</li><li><b>2</b>Count your reps</li><li><b>3</b>Rest, then repeat</li></ol>
   <div class="panel">
-    <div class="count" id="count" aria-live="polite">0</div>
-    <button class="tap" id="tap" type="button">+1 REP</button>
-    <button class="ghost" id="reset" type="button">Reset this set</button>
+    <label>Movement<select id="tMove"></select></label>
+    <p id="tTarget" style="font-weight:600"></p>
+    <div class="dots" id="tDots" aria-hidden="true"></div>
+    <p class="muted" id="tSet"></p>
+    <div id="tWork">
+      <div class="count" id="tCount">0</div>
+      <div class="of" id="tOf"></div>
+      <button class="tap" id="tTap" type="button">+1 REP</button>
+      <div class="row" id="tRow"><button class="chip" id="tUndo" type="button">Undo rep</button><button class="chip" id="tFinish" type="button">FINISH SET</button></div>
+      <p class="hint" id="tHint" role="status"></p>
+    </div>
+    <div id="tDone" hidden>
+      <b class="big" style="font-size:38px;display:block">Workout complete!</b>
+      <p class="muted" id="tDoneTxt" style="margin:6px 0 14px"></p>
+      <div class="row"><button class="chip hot" id="tMark" type="button"></button></div>
+      <div class="row"><button class="chip" id="tAgain" type="button">Train again</button><button class="chip" id="tMap" type="button">See body map</button></div>
+    </div>
   </div>
   <div class="panel">
+    <div class="eyebrow" style="color:var(--muted);margin:0 0 6px">Rest timer</div>
     <div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="72"/><circle class="fg" id="fg" cx="80" cy="80" r="72"/></svg><div class="t" id="tm">60</div></div>
-    <div class="row" id="rest">
-      <button class="chip" data-s="30">30 sec</button><button class="chip" data-s="60">60 sec</button><button class="chip" data-s="90">90 sec</button>
+    <p class="muted" id="rLabel" role="status" style="min-height:24px">Starts by itself after each set.</p>
+    <div class="row" id="rest" style="margin-top:10px">
+      <button class="chip" data-s="30" aria-pressed="false">30 sec</button><button class="chip" data-s="60" aria-pressed="true">60 sec</button><button class="chip" data-s="90" aria-pressed="false">90 sec</button>
     </div>
+    <button class="ghost" id="rSkip" type="button" style="margin-top:10px">Skip rest</button>
   </div>
 </section>
 
 <section class="page" id="challenge">
   <div class="eyebrow">05 · Challenge</div>
   <h2>7-Day Challenge</h2>
-  <p class="lead">Tap a day number when you finish that day's workout.</p>
-  <div class="stats">
-    <div class="stat"><b id="sTotal">0</b><span>Total reps</span></div>
-    <div class="stat"><b id="sDays">0/7</b><span>Days done</span></div>
+  <p class="lead">Train once a day for 7 days. After each workout, tick that day.</p>
+  <div class="panel" style="text-align:left">
+    <b class="big" id="cDay" style="font-size:36px;display:block">Day 1 of 7</b>
+    <p class="muted" id="cSub"></p>
+    <div class="meter"><i id="cBar"></i></div>
   </div>
   <div class="days" id="days"></div>
-  <p id="msg" role="status"></p>
+  <p class="note">Tap a day to tick it. Tap again to undo. The outlined day is your next one.</p>
+  <div class="stats">
+    <div class="stat"><b id="sDays">0/7</b><span>Days ticked</span></div>
+    <div class="stat"><b id="sSets">0</b><span>Sets done</span></div>
+    <div class="stat"><b id="sTotal">0</b><span>Total reps</span></div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="chip hot" id="cGo" type="button">Go train now</button><button class="chip" id="cReset" type="button">Reset challenge</button></div>
+</section>
+
+<section class="page" id="bodymap">
+  <div class="eyebrow">06 · Body map</div>
+  <h2>Body map</h2>
+  <p class="lead">See which muscles you trained lately. Tap a body part to see the movements that train it.</p>
+  <div class="row" id="bmView"><button class="chip" data-v="front" aria-pressed="true" type="button">Front</button><button class="chip" data-v="back" aria-pressed="false" type="button">Back</button></div>
+  <svg class="bm" viewBox="0 0 200 340" role="group" aria-label="Body map. Tap a muscle group.">
+    <g id="vFront">
+      <circle class="nb" cx="100" cy="30" r="16"/><rect class="nb" x="93" y="44" width="14" height="12" rx="4"/>
+      <g class="reg" data-g="shoulders" tabindex="0" role="button" aria-label="Shoulders"><ellipse cx="62" cy="68" rx="17" ry="14"/><ellipse cx="138" cy="68" rx="17" ry="14"/></g>
+      <g class="reg" data-g="chest" tabindex="0" role="button" aria-label="Chest"><rect x="68" y="60" width="31" height="34" rx="13"/><rect x="101" y="60" width="31" height="34" rx="13"/></g>
+      <g class="reg" data-g="arms" tabindex="0" role="button" aria-label="Arms"><rect x="36" y="80" width="17" height="48" rx="8.5"/><rect x="147" y="80" width="17" height="48" rx="8.5"/><rect x="32" y="132" width="15" height="52" rx="7.5"/><rect x="153" y="132" width="15" height="52" rx="7.5"/></g>
+      <g class="reg" data-g="core" tabindex="0" role="button" aria-label="Core"><rect x="77" y="98" width="46" height="58" rx="13"/></g>
+      <g class="reg" data-g="legs" tabindex="0" role="button" aria-label="Legs"><rect x="70" y="162" width="28" height="86" rx="14"/><rect x="102" y="162" width="28" height="86" rx="14"/><rect x="73" y="252" width="22" height="72" rx="11"/><rect x="105" y="252" width="22" height="72" rx="11"/></g>
+    </g>
+    <g id="vBack" style="display:none">
+      <circle class="nb" cx="100" cy="30" r="16"/><rect class="nb" x="93" y="44" width="14" height="12" rx="4"/>
+      <g class="reg" data-g="shoulders" tabindex="0" role="button" aria-label="Shoulders"><ellipse cx="62" cy="68" rx="17" ry="14"/><ellipse cx="138" cy="68" rx="17" ry="14"/></g>
+      <g class="reg" data-g="back" tabindex="0" role="button" aria-label="Back"><rect x="68" y="60" width="64" height="70" rx="16"/><rect x="78" y="132" width="44" height="26" rx="10"/></g>
+      <g class="reg" data-g="arms" tabindex="0" role="button" aria-label="Arms"><rect x="36" y="80" width="17" height="48" rx="8.5"/><rect x="147" y="80" width="17" height="48" rx="8.5"/><rect x="32" y="132" width="15" height="52" rx="7.5"/><rect x="153" y="132" width="15" height="52" rx="7.5"/></g>
+      <g class="reg" data-g="glutes" tabindex="0" role="button" aria-label="Glutes"><ellipse cx="86" cy="176" rx="18" ry="17"/><ellipse cx="114" cy="176" rx="18" ry="17"/></g>
+      <g class="reg" data-g="legs" tabindex="0" role="button" aria-label="Legs"><rect x="70" y="196" width="28" height="54" rx="14"/><rect x="102" y="196" width="28" height="54" rx="14"/><rect x="73" y="252" width="22" height="72" rx="11"/><rect x="105" y="252" width="22" height="72" rx="11"/></g>
+    </g>
+  </svg>
+  <div class="legend"><span><i class="dot s-r"></i>Trained 0–2 days ago</span><span><i class="dot s-m"></i>3–6 days ago</span><span><i class="dot s-o"></i>7+ days ago</span><span><i class="dot s-n"></i>Not trained yet</span></div>
+  <p class="note" id="bmSug" style="margin-top:6px;font-weight:600"></p>
+  <div class="gl" id="gl"></div>
+  <div class="panel info" id="bmInfo"></div>
+</section>
+
+<section class="page" id="duel">
+  <div class="eyebrow">07 · Challenge a friend</div>
+  <h2>Beat my score</h2>
+  <p class="lead">Pick a movement and a target. Send the link, and your friend sees your target and tries to beat it.</p>
+  <div class="panel">
+    <label>Your name<input id="dName" maxlength="20" autocomplete="nickname" placeholder="e.g. Zed"></label>
+    <label>Movement<select id="dMove"></select></label>
+    <label>Target reps<div class="step"><button id="dMinus" type="button" aria-label="Decrease">−</button><input id="dReps" type="number" inputmode="numeric" min="1" max="999" value="25"><button id="dPlus" type="button" aria-label="Increase">+</button></div></label>
+    <button class="tap" id="dMake" type="button">CREATE LINK</button>
+  </div>
+  <div class="panel" id="dOut" hidden>
+    <b id="dText" class="big"></b>
+    <input id="dLink" readonly aria-label="Challenge link">
+    <div class="row"><button class="chip hot" id="dShare" type="button">Share</button><button class="chip" id="dCopy" type="button">Copy</button></div>
+  </div>
+  <p id="dMsg" role="status"></p>
+</section>
+
+<section class="page" id="accept">
+  <div class="eyebrow">Challenge received</div>
+  <h2 id="aWho">A friend challenges you</h2>
+  <div class="panel"><div class="big tgt" id="aTarget">0</div><span id="aMove" class="muted"></span></div>
+  <p class="lead" style="margin-top:16px">Do your reps and tap to count. It's the honor system, so no cheating.</p>
+  <div class="panel">
+    <div class="count" id="aCount" aria-live="polite">0</div>
+    <button class="tap" id="aTap" type="button">+1 REP</button>
+    <div class="row"><button class="chip" id="aReset" type="button">Reset</button><button class="chip hot" id="aDone" type="button">I'M DONE</button></div>
+  </div>
+  <p id="aRes" role="status"></p>
+  <button class="cta" id="aBack" type="button" hidden>CHALLENGE THEM BACK</button>
 </section>
 </main>
 
@@ -168,53 +309,238 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var P=['intro','basics','level','moves','train','challenge'];
-var LV=[
- ['Beginner',[["Knee push-up","Chest & triceps","3 × 8","Rest your knees on the floor with a straight line from knees to head. Lower until your chest nearly touches the floor, then push back up."],["Squat","Legs & glutes","3 × 12","Feet shoulder-width apart. Sit back as if lowering into a chair, keep your heels down, then stand up."],["Plank","Core","3 × 20s","Rest on your forearms and toes. Keep your body straight, don't let your hips sag, and keep breathing."]]],
- ['Foundation',[["Push-up","Chest & triceps","3 × 10","Hands slightly wider than your shoulders, body straight. Lower slowly, then push up."],["Inverted row","Back & biceps","3 × 8","Lie under a low bar or a very sturdy table. Grip the edge and pull your chest toward it, keeping your body straight."],["Lunge","Legs","3 × 10","Step forward, lower your back knee close to the floor, push back up and switch legs."]]],
- ['Intermediate',[["Pull-up","Back & biceps","3 × 5","Grip the bar, pull until your chin clears it, then lower slowly until your arms are straight."],["Dips","Chest & triceps","3 × 8","Use parallel bars or two sturdy chairs. Lower until your elbows reach about 90 degrees, then press up."],["Pike push-up","Shoulders","3 × 8","Lift your hips into an upside-down V. Lower your head toward the floor, then press up."]]]
-];
-var S={total:0,days:[0,0,0,0,0,0,0],level:0};
-try{var v=JSON.parse(localStorage.getItem('zed-state'));if(v&&v.days&&v.days.length===7){S=v;if(typeof S.level!=='number'||!LV[S.level])S.level=0}}catch(e){}
-function save(){try{localStorage.setItem('zed-state',JSON.stringify(S))}catch(e){}}
+var P=['intro','basics','level','moves','train','challenge','bodymap','duel','accept'],FLOW=7;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+/* ---------- data ---------- */
+var GR=[['shoulders','Shoulders'],['chest','Chest'],['arms','Arms'],['core','Core'],['back','Back'],['glutes','Glutes'],['legs','Legs']];
+var GN={};GR.forEach(function(g){GN[g[0]]=g[1]});
+// [name, muscles, sets, target, unit, groups, how-to]
+var LV=[
+ {name:'Beginner',moves:[
+  ['Knee push-up','Chest & triceps',3,8,'reps',['chest','arms'],'Rest your knees on the floor with a straight line from knees to head. Lower until your chest nearly touches the floor, then push back up.'],
+  ['Squat','Legs & glutes',3,12,'reps',['legs','glutes'],'Feet shoulder-width apart. Sit back as if lowering into a chair, keep your heels down, then stand up.'],
+  ['Plank','Core',3,20,'sec',['core'],'Rest on your forearms and toes. Keep your body straight, don\'t let your hips sag, and keep breathing.']]},
+ {name:'Foundation',moves:[
+  ['Push-up','Chest, shoulders & triceps',3,10,'reps',['chest','shoulders','arms'],'Hands slightly wider than your shoulders, body straight. Lower slowly, then push up.'],
+  ['Inverted row','Back & biceps',3,8,'reps',['back','arms'],'Lie under a low bar or a very sturdy table. Grip the edge and pull your chest toward it, keeping your body straight.'],
+  ['Lunge','Legs & glutes',3,10,'reps',['legs','glutes'],'Step forward, lower your back knee close to the floor, push back up and switch legs.']]},
+ {name:'Intermediate',moves:[
+  ['Pull-up','Back & biceps',3,5,'reps',['back','arms'],'Grip the bar, pull until your chin clears it, then lower slowly until your arms are straight.'],
+  ['Dips','Chest & triceps',3,8,'reps',['chest','arms'],'Use parallel bars or two sturdy chairs. Lower until your elbows reach about 90 degrees, then press up.'],
+  ['Pike push-up','Shoulders',3,8,'reps',['shoulders','arms'],'Lift your hips into an upside-down V. Lower your head toward the floor, then press up.']]}
+];
+var ALL=[];
+LV.forEach(function(l,li){l.moves.forEach(function(a){ALL.push({lv:li,n:a[0],m:a[1],s:a[2],t:a[3],u:a[4],g:a[5],tip:a[6]})})});
+function setsTxt(m){return m.s+' × '+m.t+(m.u==='sec'?'s':'')}
+function firstOf(l){for(var i=0;i<ALL.length;i++)if(ALL[i].lv===l)return i;return 0}
+
+/* ---------- saved state ---------- */
+var S={total:0,sets:0,days:[0,0,0,0,0,0,0],level:0,name:'',last:{}};
+try{var v=JSON.parse(localStorage.getItem('zed-state'));
+ if(v&&Array.isArray(v.days)&&v.days.length===7){
+  S.days=v.days.map(function(x){return x?1:0});S.total=Math.max(0,+v.total||0);S.sets=Math.max(0,+v.sets||0);
+  S.level=LV[v.level|0]?(v.level|0):0;S.name=typeof v.name==='string'?v.name.slice(0,20):'';
+  if(v.last&&typeof v.last==='object')GR.forEach(function(g){var t=+v.last[g[0]];if(t>0&&t<=Date.now()+864e5)S.last[g[0]]=t});
+ }}catch(e){}
+function save(){try{localStorage.setItem('zed-state',JSON.stringify(S))}catch(e){}}
+
+/* ---------- navigation ---------- */
 var cur=0;
 function show(n){
+  if(P[n]==='accept'&&!CH)n=0;
   cur=Math.max(0,Math.min(P.length-1,n));
   P.forEach(function(id,i){$(id).classList.toggle('on',i===cur)});
   document.body.classList.toggle('intro',cur===0);
+  document.body.classList.toggle('solo',cur>FLOW);
   var pr=$('prog');pr.innerHTML='';
-  for(var i=1;i<P.length;i++){var d=document.createElement('i');if(i<=cur)d.className='d';pr.appendChild(d)}
-  $('next').textContent=cur===P.length-1?'BACK TO START':'NEXT';
+  for(var i=1;i<=FLOW;i++){var d=document.createElement('i');if(i<=cur)d.className='d';pr.appendChild(d)}
+  $('next').textContent=cur===FLOW?'BACK TO START':'NEXT';
+  if(P[cur]==='bodymap')renderMap();
   window.scrollTo(0,0);
 }
 function go(n){location.hash=P[Math.max(0,Math.min(P.length-1,n))]}
+function goTo(name){go(P.indexOf(name))}
 window.addEventListener('hashchange',function(){var i=P.indexOf(location.hash.slice(1));show(i<0?0:i)});
-$('start').onclick=function(){go(1)};
-$('next').onclick=function(){go(cur===P.length-1?0:cur+1)};
+$('start').onclick=function(){goTo(CH?'accept':'basics')};
+$('next').onclick=function(){go(cur===FLOW?0:cur+1)};
 $('back').onclick=function(){go(cur-1)};
+
+/* ---------- level + movement list ---------- */
 function levels(){document.querySelectorAll('.lv').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===S.level)})}
-document.querySelectorAll('.lv').forEach(function(b){b.onclick=function(){S.level=+b.dataset.l;save();levels();moves()}});
+document.querySelectorAll('.lv').forEach(function(b){b.onclick=function(){S.level=+b.dataset.l;save();levels();moves();pickMove(firstOf(S.level))}});
 function moves(){
-  var L=LV[S.level];$('gtitle').textContent=L[0]+' movements';
-  $('list').innerHTML=L[1].map(function(m){return '<details class="card"><summary><div><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div><div class="sets">'+esc(m[2])+'</div></summary><p>'+esc(m[3])+'</p></details>'}).join('');
+  $('gtitle').textContent=LV[S.level].name+' movements';
+  var h='';ALL.forEach(function(m,i){if(m.lv!==S.level)return;
+    h+='<details class="card"><summary><div><b>'+esc(m.n)+'</b><span>'+esc(m.m)+'</span></div><div class="sets">'+setsTxt(m)+'</div></summary><p>'+esc(m.tip)+'</p><button class="chip hot" type="button" data-i="'+i+'">Train this</button></details>'});
+  $('list').innerHTML=h;
 }
-var c=0;
-$('tap').onclick=function(){c++;S.total++;$('count').textContent=c;stats();save();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
-$('reset').onclick=function(){c=0;$('count').textContent=0};
-var iv=null,fg=$('fg');
-document.querySelectorAll('#rest .chip').forEach(function(b){b.onclick=function(){
-  clearInterval(iv);var tot=+b.dataset.s,left=tot;$('tm').textContent=left;
+function trainBtn(e){var b=e.target.closest&&e.target.closest('button[data-i]');if(b){pickMove(+b.dataset.i);goTo('train')}}
+$('list').addEventListener('click',trainBtn);
+
+/* ---------- training ---------- */
+var T={i:0,set:0,reps:0,hold:false,left:0,done:false,msg:''},hiv=null,riv=null,restSec=60,fg=$('fg');
+function mv(){return ALL[T.i]}
+function fillMoves(){
+  var sel=$('tMove');sel.innerHTML='';
+  LV.forEach(function(l,li){var og=document.createElement('optgroup');og.label=l.name;
+    ALL.forEach(function(m,i){if(m.lv===li){var o=document.createElement('option');o.value=i;o.textContent=m.n;og.appendChild(o)}});sel.appendChild(og)});
+}
+function pickMove(i){stopHold();stopRest();T.i=i;T.set=0;T.reps=0;T.done=false;T.msg='';$('tMove').value=String(i);renderT()}
+$('tMove').onchange=function(){pickMove(+this.value)};
+function renderT(){
+  var m=mv(),hold=m.u==='sec',k,d='';
+  $('tTarget').textContent='Goal: '+m.s+' sets × '+m.t+(hold?' seconds':' reps');
+  for(k=0;k<m.s;k++)d+='<i class="'+(k<T.set?'d':(k===T.set&&!T.done?'c':''))+'"></i>';
+  $('tDots').innerHTML=d;
+  $('tSet').textContent=T.done?'All '+m.s+' sets done':'Set '+(T.set+1)+' of '+m.s;
+  $('tWork').hidden=T.done;$('tDone').hidden=!T.done;
+  if(T.done){
+    $('tDoneTxt').textContent=m.s+' sets of '+m.n.toLowerCase()+' logged. Nice work!';
+    var nx=S.days.indexOf(0);$('tMark').hidden=nx<0;$('tMark').disabled=false;$('tMark').textContent='TICK DAY '+(nx+1)+' IN CHALLENGE';
+    return;
+  }
+  $('tRow').hidden=hold;
+  if(hold){
+    $('tCount').textContent=T.hold?T.left:m.t;$('tOf').textContent=T.hold?'seconds left':'seconds to hold';
+    $('tTap').textContent=T.hold?'STOP':'START HOLD';
+    $('tHint').textContent=T.msg||(T.hold?'Stay strong. Keep breathing.':'Get into position, then tap Start hold.');
+  }else{
+    $('tCount').textContent=T.reps;$('tOf').textContent='of '+m.t+' reps';
+    $('tTap').textContent='+1 REP';
+    $('tUndo').disabled=T.reps===0;
+    $('tFinish').classList.toggle('hot',T.reps>=m.t);
+    $('tHint').textContent=T.msg||(T.reps>=m.t?'Target reached! Tap FINISH SET (or keep going).':'Tap +1 REP after every rep you complete.');
+  }
+}
+function finishSet(){
+  var m=mv();if(T.done||T.set>=m.s)return;
+  if(m.u!=='sec'&&T.reps===0){T.msg='Do at least one rep first.';renderT();return}
+  T.set++;S.sets++;var now=Date.now();m.g.forEach(function(g){S.last[g]=now});save();
+  T.reps=0;T.msg='';
+  if(T.set>=m.s){T.done=true;stopRest()}else{T.msg='Set '+T.set+' done! Rest now.';startRest(restSec)}
+  stats();renderMap();renderT();
+}
+function startHold(){var m=mv();T.hold=true;T.left=m.t;T.msg='';renderT();hiv=setInterval(function(){T.left--;if(T.left<=0){clearInterval(hiv);T.hold=false;buzz([200,100,200]);finishSet()}else renderT()},1000)}
+function stopHold(){clearInterval(hiv);T.hold=false}
+$('tTap').onclick=function(){
+  var m=mv();if(T.done)return;
+  if(m.u==='sec'){if(T.hold){stopHold();renderT()}else startHold();return}
+  T.reps++;S.total++;T.msg='';save();stats();buzz(15);renderT();
+};
+$('tUndo').onclick=function(){if(T.reps>0){T.reps--;S.total=Math.max(0,S.total-1);T.msg='';save();stats();renderT()}};
+$('tFinish').onclick=finishSet;
+$('tAgain').onclick=function(){pickMove(T.i)};
+$('tMap').onclick=function(){goTo('bodymap')};
+$('tMark').onclick=function(){var i=S.days.indexOf(0);if(i<0)return;S.days[i]=1;save();stats();$('tMark').disabled=true;$('tMark').textContent='DAY '+(i+1)+' TICKED. SEE YOU TOMORROW!'};
+/* rest timer */
+function markRest(){document.querySelectorAll('#rest .chip').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===restSec)})}
+function stopRest(){clearInterval(riv);riv=null;fg.style.transition='none';fg.style.strokeDashoffset=0;void fg.getBoundingClientRect();fg.style.transition='';$('tm').textContent=restSec;$('rLabel').textContent='Starts by itself after each set.'}
+function startRest(sec){
+  clearInterval(riv);restSec=sec;markRest();
+  var left=sec;$('tm').textContent=left;$('rLabel').textContent='Resting. Breathe and shake it out.';
   fg.style.transition='none';fg.style.strokeDashoffset=0;void fg.getBoundingClientRect();fg.style.transition='';
-  iv=setInterval(function(){left--;$('tm').textContent=left;fg.style.strokeDashoffset=452*(1-left/tot);
-    if(left<=0){clearInterval(iv);$('tm').textContent='Done!';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000)}});
-function stats(){var n=S.days.reduce(function(a,b){return a+b},0);$('sTotal').textContent=S.total;$('sDays').textContent=n+'/7';
-  $('msg').textContent=n===7?'Challenge complete. A full week, well done!':n>0?'Keep going, '+(7-n)+' days to go.':''}
-function days(){$('days').innerHTML='';S.days.forEach(function(d,i){var b=document.createElement('button');b.className='day';b.textContent=i+1;
-  b.setAttribute('aria-label','Day '+(i+1));b.setAttribute('aria-pressed',!!d);
-  b.onclick=function(){S.days[i]=S.days[i]?0:1;b.setAttribute('aria-pressed',!!S.days[i]);stats();save()};$('days').appendChild(b)})}
-levels();moves();days();stats();
-var h=P.indexOf(location.hash.slice(1));show(h<0?0:h);
+  riv=setInterval(function(){left--;$('tm').textContent=left>0?left:'Go!';fg.style.strokeDashoffset=452*(1-Math.max(left,0)/sec);
+    if(left<=0){clearInterval(riv);riv=null;$('rLabel').textContent='Rest over. Start your next set!';buzz([200,100,200])}},1000);
+}
+document.querySelectorAll('#rest .chip').forEach(function(b){b.onclick=function(){startRest(+b.dataset.s)}});
+$('rSkip').onclick=function(){stopRest()};
+
+/* ---------- 7-day challenge ---------- */
+function initDays(){var box=$('days');box.innerHTML='';S.days.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='day';b.textContent=i+1;
+  b.onclick=function(){S.days[i]=S.days[i]?0:1;save();stats()};box.appendChild(b)})}
+function stats(){
+  var n=S.days.reduce(function(a,b){return a+b},0),nx=S.days.indexOf(0);
+  $('sTotal').textContent=S.total;$('sSets').textContent=S.sets;$('sDays').textContent=n+'/7';
+  $('cDay').textContent=nx<0?'Challenge complete!':'Day '+(nx+1)+' of 7';
+  $('cSub').textContent=nx<0?'A full week. Well done!':n===0?'Finish a workout, then tick Day 1.':n+' of 7 days ticked. Keep it going.';
+  $('cBar').style.width=(n/7*100)+'%';
+  document.querySelectorAll('.day').forEach(function(b,i){var on=!!S.days[i];b.setAttribute('aria-pressed',on);b.classList.toggle('next',i===nx);
+    b.setAttribute('aria-label','Day '+(i+1)+(on?', done':i===nx?', next to do':''))});
+}
+$('cGo').onclick=function(){goTo('train')};
+var rst=false,rt=null;
+$('cReset').onclick=function(){
+  if(!rst){rst=true;$('cReset').textContent='Tap again to confirm';rt=setTimeout(function(){rst=false;$('cReset').textContent='Reset challenge'},3000);return}
+  clearTimeout(rt);rst=false;$('cReset').textContent='Reset challenge';S.days=[0,0,0,0,0,0,0];save();stats();
+};
+
+/* ---------- body map ---------- */
+var selG=null;
+function ago(k){var t=S.last[k];if(!t)return null;var a=new Date(t),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.max(0,Math.round((b-a)/864e5))}
+function st(k){var d=ago(k);return d===null?'n':d<=2?'r':d<=6?'m':'o'}
+function agoTxt(k){var d=ago(k);return d===null?'Not trained yet':d===0?'Trained today':d===1?'Trained yesterday':'Trained '+d+' days ago'}
+function agoShort(k){var d=ago(k);return d===null?'never':d===0?'today':d+'d ago'}
+function selectG(k){selG=k;renderMap()}
+function renderMap(){
+  document.querySelectorAll('.reg').forEach(function(g){var k=g.getAttribute('data-g');g.setAttribute('class','reg s-'+st(k)+(k===selG?' sel':''))});
+  var h='';GR.forEach(function(g){var k=g[0];h+='<button class="gchip" type="button" data-g="'+k+'" aria-pressed="'+(k===selG)+'"><i class="dot s-'+st(k)+'"></i>'+g[1]+' · '+agoShort(k)+'</button>'});
+  $('gl').innerHTML=h;
+  var best=null,bd=-1;GR.forEach(function(g){var d=ago(g[0]),p=d===null?9999:d;if(p>bd){bd=p;best=g[0]}});
+  $('bmSug').textContent=bd===0?'You trained everything today. Great work!':'Suggested next: '+GN[best]+' ('+agoTxt(best).toLowerCase()+')';
+  var info=$('bmInfo');
+  if(!selG){info.innerHTML='<p class="muted">Tap a body part on the map, or one of the buttons above, to see its status and the movements that train it.</p>';return}
+  var r='<b class="big" style="font-size:32px;display:block">'+GN[selG]+'</b><p style="margin-top:4px;display:flex;align-items:center;gap:8px"><i class="dot s-'+st(selG)+'"></i>'+agoTxt(selG)+'</p><p class="muted" style="margin:12px 0 2px">Movements that train it</p>';
+  ALL.forEach(function(m,i){if(m.g.indexOf(selG)<0)return;
+    r+='<div class="mrow"><div><b>'+esc(m.n)+'</b><span>'+LV[m.lv].name+' · '+setsTxt(m)+'</span></div><button class="chip hot" type="button" data-i="'+i+'">Train</button></div>'});
+  info.innerHTML=r;
+}
+document.querySelectorAll('.reg').forEach(function(g){
+  g.onclick=function(){selectG(g.getAttribute('data-g'))};
+  g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectG(g.getAttribute('data-g'))}};
+});
+$('gl').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-g]');if(b)selectG(b.getAttribute('data-g'))});
+$('bmInfo').addEventListener('click',trainBtn);
+document.querySelectorAll('#bmView .chip').forEach(function(b){b.onclick=function(){
+  var f=b.dataset.v==='front';$('vFront').style.display=f?'':'none';$('vBack').style.display=f?'none':'';
+  document.querySelectorAll('#bmView .chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+
+/* ---------- intro title letters ---------- */
+(function(){var s='ZEDLESTHENICS',h='';for(var i=0;i<s.length;i++)h+='<span class="ltr'+(i>2&&i<6?' ac':'')+'" style="--d:'+(0.9+i*0.045).toFixed(2)+'s">'+s[i]+'</span>';$('title').innerHTML=h})();
+
+/* ---------- challenge link ---------- */
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
+var CH=null;
+try{var q=new URLSearchParams(location.search).get('ch');if(q&&q.length<400){var o=b64d(q);
+  if(o&&typeof o.n==='string'&&typeof o.m==='string'&&Number.isInteger(o.r)&&o.r>0&&o.r<1000)CH={n:o.n.slice(0,20)||'A friend',m:o.m.slice(0,30),r:o.r}}}catch(e){}
+ALL.forEach(function(m){var op=document.createElement('option');op.value=op.textContent=m.n;$('dMove').appendChild(op)});
+$('dName').value=S.name||'';
+function setT(x){$('dReps').value=Math.max(1,Math.min(999,x||1))}
+$('dMinus').onclick=function(){setT((parseInt($('dReps').value,10)||0)-1)};
+$('dPlus').onclick=function(){setT((parseInt($('dReps').value,10)||0)+1)};
+$('dMake').onclick=function(){
+  var n=$('dName').value.trim().slice(0,20)||'A friend',r=parseInt($('dReps').value,10);
+  if(!(r>0&&r<1000)){$('dMsg').textContent='Enter a target between 1 and 999.';return}
+  S.name=n;save();var m=$('dMove').value;
+  $('dLink').value=location.href.split(/[?#]/)[0]+'?ch='+b64e({n:n,m:m,r:r});
+  $('dText').textContent='Beat my '+r+' '+m.toLowerCase()+'!';
+  $('dOut').hidden=false;$('dMsg').textContent='';
+};
+$('dCopy').onclick=function(){
+  var t=$('dText').textContent+' '+$('dLink').value;
+  function fb(){$('dLink').select();$('dMsg').textContent='Press and hold the link, then copy it.'}
+  try{navigator.clipboard.writeText(t).then(function(){$('dMsg').textContent='Copied! Paste it to your friend.'},fb)}catch(e){fb()}
+};
+$('dShare').onclick=function(){
+  if(navigator.share){navigator.share({title:'Zedlesthenics challenge',text:$('dText').textContent,url:$('dLink').value}).catch(function(){})}else $('dCopy').click()
+};
+var ac=0;
+if(CH){$('start').textContent='ACCEPT CHALLENGE';$('aWho').textContent=CH.n+' challenges you';$('aTarget').textContent=CH.r;$('aMove').textContent=CH.m+' · reps to beat'}
+$('aTap').onclick=function(){ac++;S.total++;$('aCount').textContent=ac;stats();save();buzz(15)};
+$('aReset').onclick=function(){ac=0;$('aCount').textContent=0;$('aRes').textContent='';$('aBack').hidden=true};
+$('aDone').onclick=function(){
+  if(!CH)return;
+  if(ac===0){$('aRes').textContent='Do your reps first, then tap I\'m done.';return}
+  $('aRes').textContent=ac>CH.r?'You won! '+ac+' vs '+CH.r+'. Send a harder challenge back.':ac===CH.r?'Tie! '+ac+' each. One more rep wins it next time.':'So close: '+ac+' vs '+CH.r+'. Rest, then try again.';
+  $('aBack').hidden=false;
+};
+$('aBack').onclick=function(){setT(Math.max(ac,CH.r)+1);$('dMove').value=CH.m;$('dOut').hidden=true;go(FLOW)};
+
+/* ---------- start ---------- */
+fillMoves();pickMove(firstOf(S.level));levels();moves();initDays();stats();renderMap();
+var h0=P.indexOf(location.hash.slice(1));show(h0<0?0:h0);
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){try{$('fig').pauseAnimations()}catch(e){}}
 </script>
 </body>
